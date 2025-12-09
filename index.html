@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Bookstore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- THIẾT LẬP CHUNG & BIẾN MÀU SẮC --- */
+        :root {
+            --primary-color: #2563eb; /* Màu xanh chủ đạo hiện đại */
+            --secondary-color: #1e293b; /* Màu chữ tối */
+            --bg-light: #f8fafc; /* Màu nền sáng */
+            --text-gray: #64748b; /* Màu chữ xám phụ */
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { background-color: #1d4ed8; transform: translateY(-2px); }
+        
+        /* --- HEADER --- */
+        header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .nav-links { display: flex; gap: 30px; font-weight: 500; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .nav-icons { display: flex; gap: 20px; font-size: 1.2rem; }
+        .cart-icon { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute;
+            top: -8px; right: -8px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px; height: 18px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 50%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(to right, #e0e7ff, #f8fafc);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-text h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero-text p { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 30px; }
+        /* Ảnh placeholder cho hero */
+        .hero-image img { max-width: 500px; border-radius: 20px; box-shadow: var(--card-shadow); }
+
+        /* --- BOOK SECTION --- */
+        .section-title { font-size: 2rem; margin-bottom: 30px; text-align: center; }
+        
+        /* Grid layout cho sách */
+        .book-grid {
+            display: grid;
+            /* Tự động điều chỉnh số cột dựa trên kích thước màn hình */
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        /* Thiết kế thẻ sách (Modern Card) */
+        .book-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .book-card:hover {
+            transform: translateY(-10px); /* Hiệu ứng bay lên khi hover */
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .book-cover {
+            height: 320px;
+            overflow: hidden;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Đảm bảo ảnh phủ kín khung mà không bị méo */
+            transition: var(--transition);
+        }
+        .book-card:hover .book-cover img { transform: scale(1.05); } /* Zoom ảnh nhẹ khi hover */
+
+        .book-info { padding: 20px; }
+        .book-category { font-size: 0.8rem; color: var(--primary-color); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .book-title { font-size: 1.1rem; margin: 10px 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .book-author { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 15px; }
+        .book-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .book-price { font-size: 1.2rem; font-weight: 700; color: var(--secondary-color); }
+        .add-to-cart-btn {
+            padding: 8px 12px;
+            background: var(--bg-light);
+            color: var(--secondary-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .add-to-cart-btn:hover { background: var(--primary-color); color: white; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Ẩn menu trên mobile (cần thêm JS để làm hamburger menu) */
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero-image { margin-top: 30px; }
+            .hero-text h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo"><i class="fas fa-book-open"></i> BookStore.</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Trang chủ</a></li>
+                    <li><a href="#">Sách mới</a></li>
+                    <li><a href="#">Thể loại</a></li>
+                    <li><a href="#">Về chúng tôi</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <i class="far fa-user"></i>
+                <div class="cart-icon" onclick="alert('Chức năng giỏ hàng cần Backend để hoạt động!')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">2</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Khám phá thế giới<br>qua từng trang sách.</h1>
+                <p>Tuyển tập những đầu sách mới nhất, bán chạy nhất với ưu đãi hấp dẫn trong tháng này.</p>
+                <button class="btn">Mua sắm ngay <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Banner sách">
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Sách Bán Chạy Nhất</h2>
+        
+        <div class="book-grid">
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="https://m.media-amazon.com/images/I/81OSXnC2QBL._AC_UF1000,1000_QL80_.jpg" alt="Bìa sách">
+                </div>
+                <div class="book-info">
+                    <div class="book-category">Kinh điển</div>
+                    <h3 class="book-title">Giết Con Chim Nhại</h3>
+                    <div class="book-author">Harper Lee</div>
+                    <div class="book-footer">
+                        <div class="book-price">150.000đ</div>
+                        <div class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1630513620i/58933422.jpg" alt="Bìa sách">
+                </div>
+                <div class="book-info">
+                    <div class="book-category">Tâm lý</div>
+                    <h3 class="book-title">Tâm Lý Học Về Tiền</h3>
+                    <div class="book-author">Morgan Housel</div>
+                    <div class="book-footer">
+                        <div class="book-price">185.000đ</div>
+                        <div class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="book-card">
+                <div class="book-cover">
+                    <img src="https://m.media-amazon.com/images/I/91bYsX41DVL._AC_UF1000,1000_QL80_.jpg" alt="Bìa sách">
+                </div>
+                <div class="book-info">
+                    <div class="book-category">Khoa học</div>
+                    <h3 class="book-title">Atomic Habits</h3>
+                    <div class="book-author">James Clear</div>
+                    <div class="book-footer">
+                        <div class="book-price">210.000đ</div>
+                        <div class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover">
+                    <img src="https://cdn0.fahasa.com/media/catalog/product/8/9/8935235226266.jpg" alt="Bìa sách">
+                </div>
+                <div class="book-info">
+                    <div class="book-category">Văn học Việt</div>
+                    <h3 class="book-title">Dế Mèn Phiêu Lưu Ký</h3>
+                    <div class="book-author">Tô Hoài</div>
+                    <div class="book-footer">
+                        <div class="book-price">80.000đ</div>
+                        <div class="add-to-cart-btn"><i class="fas fa-cart-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <script>
+        // Lấy tất cả các nút thêm vào giỏ
+        const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+        const cartCountElement = document.querySelector('.cart-count');
+        let currentCount = 2; // Giả sử đang có 2 món
+
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Hiệu ứng đơn giản khi click
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.backgroundColor = '#10b981'; // Màu xanh lá báo thành công
+                this.style.color = 'white';
+                
+                // Tăng số lượng trên icon giỏ hàng demo
+                currentCount++;
+                cartCountElement.textContent = currentCount;
+
+                // Reset lại nút sau 1 giây
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus"></i>';
+                    this.style.backgroundColor = '';
+                    this.style.color = '';
+                }, 1000);
+            });
+        });
+    </script>
+
+</body>
+</html>
